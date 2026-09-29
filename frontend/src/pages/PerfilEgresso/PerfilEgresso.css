@@ -1,0 +1,24 @@
+.perfil-egresso {
+  padding: 40px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.perfil-egresso h1 {
+  margin-bottom: 25px;
+}
+
+.perfil-card {
+  background: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.perfil-card h2 {
+  margin-bottom: 20px;
+}
+
+.perfil-card p {
+  margin: 12px 0;
+}

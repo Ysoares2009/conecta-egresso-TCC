@@ -1,0 +1,168 @@
+import React, { useEffect, useState } from "react";
+import { apiFetch } from "../services/api";
+export const statusNome = {
+  EM_ANALISE: "Em análise",
+  ENTREVISTA: "Entrevista",
+  ACEITA: "Aceita",
+  RECUSADA: "Recusada",
+  ATIVA: "Ativa",
+  INATIVA: "Inativa",
+};
+export const moeda = (v) =>
+  v == null
+    ? "Salário a combinar"
+    : Number(v).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+export const dia = (v) =>
+  v ? new Date(v.slice(0, 10) + "T12:00:00").toLocaleDateString("pt-BR") : "—";
+export function Status({ value }) {
+  return <span className={"badge " + value}>{statusNome[value] || value}</span>;
+}
+export function Aviso({ erro, mensagem }) {
+  return erro ? (
+    <div role="alert" className="notice error">
+      {erro}
+    </div>
+  ) : mensagem ? (
+    <div role="status" className="notice success">
+      {mensagem}
+    </div>
+  ) : null;
+}
+export function useDados(url) {
+  const [dados, setDados] = useState(null),
+    [erro, setErro] = useState(""),
+    [loading, setLoading] = useState(true),
+    [versao, setVersao] = useState(0);
+  useEffect(() => {
+    let ativo = true;
+    setLoading(true);
+    setErro("");
+    apiFetch(url)
+      .then((d) => {
+        if (ativo) setDados(d);
+      })
+      .catch((e) => {
+        if (ativo) setErro(e.message);
+      })
+      .finally(() => {
+        if (ativo) setLoading(false);
+      });
+    return () => {
+      ativo = false;
+    };
+  }, [url, versao]);
+  return { dados, erro, loading, recarregar: () => setVersao((v) => v + 1) };
+}
+export function Carregamento({ estado, children }) {
+  if (estado.loading)
+    return (
+      <p className="loading" role="status">
+        Carregando…
+      </p>
+    );
+  if (estado.erro)
+    return (
+      <>
+        <Aviso erro={estado.erro} />
+        <button className="btn ghost" onClick={estado.recarregar}>
+          Tentar novamente
+        </button>
+      </>
+    );
+  return children;
+}
+export function Campo({
+  nome,
+  label,
+  tipo = "text",
+  required = false,
+  max = 255,
+  opcoes,
+  defaultValue,
+  ...props
+}) {
+  const comuns = {
+    name: nome,
+    id: nome,
+    required,
+    defaultValue: defaultValue ?? "",
+    ...props,
+  };
+  return (
+    <label
+      className={tipo === "textarea" ? "campo wide" : "campo"}
+      htmlFor={nome}
+    >
+      <span>
+        {label}
+        {required ? " *" : ""}
+      </span>
+      {opcoes ? (
+        <select {...comuns}>
+          {opcoes.map((o) => (
+            <option key={o.value ?? o} value={o.value ?? o}>
+              {o.label ?? o}
+            </option>
+          ))}
+        </select>
+      ) : tipo === "textarea" ? (
+        <textarea {...comuns} maxLength={max} rows={4} />
+      ) : (
+        <input
+          {...comuns}
+          type={tipo}
+          {...(tipo === "number" ? { max } : { maxLength: max })}
+        />
+      )}
+    </label>
+  );
+}
+export function Formulario({
+  campos,
+  inicial = {},
+  onSave,
+  label = "Salvar",
+  onCancel,
+}) {
+  const [erro, setErro] = useState(""),
+    [busy, setBusy] = useState(false);
+  async function enviar(e) {
+    e.preventDefault();
+    const dados = Object.fromEntries(new FormData(e.currentTarget));
+    setErro("");
+    setBusy(true);
+    try {
+      await onSave(dados);
+    } catch (err) {
+      setErro(err.message);
+    } finally {
+      setBusy(false);
+    }
+  }
+  return (
+    <form onSubmit={enviar} className="form-grid">
+      <p className="muted wide">Campos com * são obrigatórios.</p>
+      {campos.map((c) => (
+        <Campo key={c.nome} {...c} defaultValue={inicial[c.nome]} />
+      ))}
+      <div className="wide">
+        <Aviso erro={erro} />
+        <div className="actions">
+          <button className="btn" disabled={busy}>
+            {busy ? "Salvando…" : label}
+          </button>
+          {onCancel && (
+            <button
+              type="button"
+              className="btn ghost"
+              onClick={onCancel}
+              disabled={busy}
+            >
+              Cancelar
+            </button>
+          )}
+        </div>
+      </div>
+    </form>
+  );
+}
