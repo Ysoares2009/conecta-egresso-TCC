@@ -76,10 +76,12 @@ Caso use outra URL da API, copie frontend/.env.example para frontend/.env e ajus
 ## Funcionalidades entregues
 
 - Cadastro e login de egresso e empresa.
+- Mostrar/ocultar senha, aviso de Caps Lock e retorno à página solicitada após login.
+- Mensagens de envio, limpeza de filtros e confirmação das alterações no histórico.
 - Sessão com token de 8 horas, saída e tratamento de sessão expirada.
 - Senhas bcrypt e limite de tentativas de autenticação.
 - Perfil de egresso e empresa, com atualização de dados.
-- Qualificações e experiências do egresso: incluir, listar e excluir com confirmação.
+- Qualificações e experiências do egresso: incluir, listar, editar e excluir com confirmação.
 - Busca de vagas por texto e cidade, com detalhes.
 - Empresa: publicar, editar, ativar/desativar e visualizar suas próprias vagas.
 - Egresso: candidatar-se e acompanhar status em Minhas candidaturas.
@@ -90,7 +92,7 @@ Caso use outra URL da API, copie frontend/.env.example para frontend/.env e ajus
 - Layout responsivo com verde como cor principal, mensagens de erro e estados vazios.
 
 Os status são EM_ANALISE, ENTREVISTA, ACEITA e RECUSADA. A empresa pode corrigir o status a qualquer momento.
-Os campos de qualificações e experiências podem ser corrigidos excluindo e adicionando o registro novamente.
+Qualificações e experiências podem ser corrigidas pelo botão “Editar registro”, preservando o registro existente.
 
 O escopo é o portal de egresso e empresa. As tabelas admins e notificacoes do banco original foram preservadas,
 mas não há painel administrativo, e-mail de recuperação de senha ou notificações automáticas nesta entrega.
@@ -144,8 +146,8 @@ o backend usa a identidade do token.
 | Perfil profissional do candidato | GET /api/candidaturas/:id/perfil |
 | Atualizar candidatura | PATCH /api/candidaturas/:id/status |
 | Perfil próprio | GET e PUT /api/egressos/:id ou /api/empresas/:id |
-| Qualificações | GET e POST /api/qualificacoes; DELETE /api/qualificacoes/:id |
-| Experiências | GET e POST /api/experiencias; DELETE /api/experiencias/:id |
+| Qualificações | GET e POST /api/qualificacoes; PUT e DELETE /api/qualificacoes/:id |
+| Experiências | GET e POST /api/experiencias; PUT e DELETE /api/experiencias/:id |
 
 Os IDs das URLs de perfil e de listagem por usuário são IDs de usuarios.
 O ID do PATCH de candidatura é o ID da própria candidatura.
@@ -153,9 +155,21 @@ O ID do PATCH de candidatura é o ID da própria candidatura.
 ## Verificação
 
 Na pasta frontend: npm run build.
-Na pasta backend: npm test.
+Na pasta backend: npm test. Esses testes verificam validações e respostas HTTP locais,
+com acesso ao banco bloqueado durante a execução. Não gravam dados no MySQL.
 
-Os testes precisam de um usuário MySQL com permissão de criar e remover bancos.
+Para verificar a conexão e os nomes das colunas do banco existente, execute
+`npm run verificar-banco` no backend. Esse comando faz somente leitura.
+
+A conexão MySQL usa SSL com validação do certificado. O certificado padrão é
+`backend/certs/ca.pem`; para usar o CA fornecido pela sua hospedagem, configure
+`DB_SSL_CA` com o caminho absoluto do arquivo. Se houver erro de certificado,
+confira o host e o CA correto antes de testar; não desative a validação SSL.
+
+Para o fluxo completo com MySQL, use `npm run test:integracao` somente em um
+ambiente de testes configurado separadamente (`ENV_FILE` aponta para seu arquivo de configuração).
+
+Os testes de integração precisam de um usuário MySQL com permissão de criar e remover bancos.
 Eles criam somente um banco temporário com prefixo conecta_egresso_teste_, executam o fluxo
 e removem esse banco no final. Não recriam nem limpam o banco configurado no .env.
 

@@ -11,6 +11,10 @@ const original = {
   port: Number(process.env.DB_PORT || 3306),
   user: process.env.DB_USER || "root",
   password: process.env.DB_PASSWORD || "",
+  ssl: {
+    ca: await readFile(process.env.DB_SSL_CA || new URL("../certs/ca.pem", import.meta.url), "utf8"),
+    rejectUnauthorized: true,
+  },
 };
 process.env.DB_NAME = database;
 process.env.JWT_SECRET = randomBytes(48).toString("hex");
@@ -139,6 +143,15 @@ test("Fluxo completo e isolamento de contas em banco temporário", async (t) => 
         body: { instituicao: "ETEC", curso: "Administração" },
         status: 201,
       });
+      await api("/qualificacoes/" + q.id, {
+        method: "PUT", token: eg2.token,
+        body: { instituicao: "ETEC", curso: "Curso alterado" }, status: 404,
+      });
+      await api("/qualificacoes/" + q.id, {
+        method: "PUT", token: eg.token,
+        body: { instituicao: "ETEC", curso: "Curso alterado" },
+      });
+      assert.equal((await api("/qualificacoes", { token: eg.token }))[0].curso, "Curso alterado");
       await api("/qualificacoes/" + q.id, {
         method: "DELETE",
         token: eg2.token,

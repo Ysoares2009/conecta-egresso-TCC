@@ -61,9 +61,12 @@ export default function Cadastro() {
               },
             ]}
             label="Criar minha conta"
+            labelBusy="Criando conta…"
             onSave={async (d) => {
               if (d.senha !== d.confirmacao)
                 throw new Error("As senhas não coincidem.");
+              if (new TextEncoder().encode(d.senha).length > 72)
+                throw new Error("A senha está muito longa. Use menos caracteres, especialmente acentos e emojis.");
               await apiFetch("/auth/cadastro", {
                 method: "POST",
                 body: JSON.stringify(d),

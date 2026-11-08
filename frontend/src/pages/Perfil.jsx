@@ -17,8 +17,9 @@ const comuns = [
 function Historico({ tipo }) {
   const qualificacao = tipo === "qualificacoes",
     estado = useDados("/" + tipo),
-    [novo, setNovo] = useState(false),
+    [edicao, setEdicao] = useState(null),
     [erro, setErro] = useState(""),
+    [mensagem, setMensagem] = useState(""),
     [busy, setBusy] = useState(false),
     [excluir, setExcluir] = useState(null);
   const campos = qualificacao
@@ -48,23 +49,28 @@ function Historico({ tipo }) {
     <section className="card">
       <div className="section-head">
         <h2>{qualificacao ? "Qualificações" : "Experiências profissionais"}</h2>
-        {!novo && (
-          <button className="btn ghost small" onClick={() => setNovo(true)}>
+        {!edicao && (
+          <button className="btn ghost small" onClick={() => setEdicao({})}>
             + Adicionar
           </button>
         )}
       </div>
-      <Aviso erro={erro} />
-      {novo && (
+      <Aviso erro={erro} mensagem={mensagem} />
+      {edicao && (
         <Formulario
+          key={edicao.id || "novo"}
           campos={campos}
-          onCancel={() => setNovo(false)}
+          inicial={edicao}
+          label={edicao.id ? "Salvar alterações" : "Adicionar"}
+          onCancel={() => setEdicao(null)}
           onSave={async (d) => {
-            await apiFetch("/" + tipo, {
-              method: "POST",
+            await apiFetch("/" + tipo + (edicao.id ? "/" + edicao.id : ""), {
+              method: edicao.id ? "PUT" : "POST",
               body: JSON.stringify(d),
             });
-            setNovo(false);
+            setErro("");
+            setMensagem(edicao.id ? "Registro atualizado com sucesso." : "Registro adicionado com sucesso.");
+            setEdicao(null);
             estado.recarregar();
           }}
         />
@@ -94,6 +100,7 @@ function Historico({ tipo }) {
                           method: "DELETE",
                         });
                         setExcluir(null);
+                        setMensagem("Registro excluído.");
                         estado.recarregar();
                       } catch (e) {
                         setErro(e.message);
@@ -113,9 +120,14 @@ function Historico({ tipo }) {
                 </div>
               </div>
             ) : (
-              <button className="text-button" onClick={() => setExcluir(i.id)}>
-                Excluir registro
-              </button>
+              <div className="actions">
+                <button className="text-button" disabled={!!edicao || busy} onClick={() => setEdicao(i)}>
+                  Editar registro
+                </button>
+                <button className="text-button" disabled={!!edicao || busy} onClick={() => setExcluir(i.id)}>
+                  Excluir registro
+                </button>
+              </div>
             )}
           </div>
         ))}
@@ -131,7 +143,8 @@ export default function Perfil() {
     egresso = usuario.tipo_usuario === "EGRESSO",
     url = "/" + (egresso ? "egressos" : "empresas") + "/" + usuario.id,
     estado = useDados(url),
-    [mensagem, setMensagem] = useState("");
+    [mensagem, setMensagem] = useState(""),
+    [secao, setSecao] = useState("resumo");
   const campos = [
     ...comuns,
     ...(egresso
@@ -159,15 +172,32 @@ export default function Perfil() {
     },
   ];
   return (
-    <>
-      <span className="eyebrow">SUA APRESENTAÇÃO</span>
-      <h1>Meu perfil</h1>
-      <p className="muted">Mantenha suas informações atualizadas.</p>
+    <div className="perfil-layout">
+      <aside className="perfil-menu">
+        <h1>Meu perfil</h1>
+        <nav aria-label="Seções do perfil">
+          {[["resumo", "Resumo"], ["dados", egresso ? "Dados pessoais" : "Dados da empresa"], ...(egresso ? [["qualificacoes", "Formação"], ["experiencias", "Experiências"]] : [])].map(([id, nome]) => (
+            <button key={id} className={secao === id ? "selecionado" : ""} aria-current={secao === id ? "page" : undefined} onClick={() => { setSecao(id); setMensagem(""); }}>{nome}</button>
+          ))}
+        </nav>
+      </aside>
+      <div className="perfil-conteudo">
       <Aviso mensagem={mensagem} />
       <Carregamento estado={estado}>
         {estado.dados && (
-          <section className="card">
-            <p>E-mail da conta: {usuario.email}</p>
+          <>
+          <div className="perfil-cabecalho card">
+            <span className="avatar">{(estado.dados.nome || usuario.nome).slice(0, 1).toUpperCase()}</span>
+            <div><h2>{egresso ? estado.dados.nome : estado.dados.nome_empresa}</h2><p>{usuario.email}</p></div>
+            {secao !== "dados" && <button className="btn ghost small" onClick={() => setSecao("dados")}>Editar perfil</button>}
+          </div>
+          {secao === "resumo" && <section className="card perfil-resumo">
+            <div><h2>Resumo do perfil</h2><p>{(egresso ? estado.dados.formacao : estado.dados.nome_empresa) || "Complete seu perfil para se apresentar melhor."}</p><p className="muted">{[estado.dados.cidade, estado.dados.estado].filter(Boolean).join(" · ") || "Localização não informada"}</p></div>
+            <div><h2>{egresso ? "Sobre você" : "Sobre a empresa"}</h2><p className="multiline">{estado.dados.descricao || "Conte um pouco sobre sua trajetória e seus objetivos. Use Editar perfil para adicionar sua apresentação."}</p></div>
+            {egresso && <div className="actions"><button className="btn ghost small" onClick={() => setSecao("qualificacoes")}>Ver formação</button><button className="btn ghost small" onClick={() => setSecao("experiencias")}>Ver experiências</button></div>}
+          </section>}
+          {secao === "dados" && <section className="card">
+            <h2>{egresso ? "Dados pessoais" : "Dados da empresa"}</h2>
             <Formulario
               campos={campos}
               inicial={estado.dados}
@@ -175,17 +205,15 @@ export default function Perfil() {
                 await apiFetch(url, { method: "PUT", body: JSON.stringify(d) });
                 setUsuario({ ...usuario, nome: d.nome });
                 setMensagem("Perfil atualizado com sucesso.");
+                estado.recarregar();
               }}
             />
-          </section>
+          </section>}
+          </>
         )}
       </Carregamento>
-      {egresso && (
-        <div className="profile-history">
-          <Historico tipo="qualificacoes" />
-          <Historico tipo="experiencias" />
-        </div>
-      )}
-    </>
+      {egresso && ["qualificacoes", "experiencias"].includes(secao) && <Historico key={secao} tipo={secao} />}
+      </div>
+    </div>
   );
 }

@@ -8,6 +8,7 @@ import {
   Link,
   Outlet,
   useNavigate,
+  useLocation,
 } from "react-router-dom";
 import { apiFetch } from "./services/api";
 import Login from "./pages/Login/Login";
@@ -17,6 +18,9 @@ import DetalheVaga from "./pages/DetalheVaga";
 import MinhasVagas from "./pages/MinhasVagas";
 import Candidaturas from "./pages/Candidaturas";
 import Perfil from "./pages/Perfil";
+import Marca from "./components/Marca";
+import Sobre from "./pages/Sobre";
+import Empresas from "./pages/Empresas";
 const AuthContext = createContext(null);
 export const useAuth = () => useContext(AuthContext);
 function Sessao({ children }) {
@@ -72,10 +76,13 @@ function Layout() {
       <header className="topbar">
         <div className="nav-wrap">
           <Link className="brand" to="/">
-            <span className="brand-icon">CE</span>Conecta<span>Egresso</span>
+            <Marca />
           </Link>
           <nav aria-label="Navegação principal">
-            <NavLink to="/vagas">Explorar vagas</NavLink>
+            <NavLink to="/" end>Início</NavLink>
+            <NavLink to="/empresas">Empresas</NavLink>
+            <NavLink to="/vagas">Vagas</NavLink>
+            <NavLink to="/sobre">Sobre nós</NavLink>
             {usuario?.tipo_usuario === "EMPRESA" ? (
               <>
                 <NavLink to="/empresa/vagas">Minhas vagas</NavLink>
@@ -113,13 +120,14 @@ function Layout() {
       <main id="conteudo" className="container">
         <Outlet />
       </main>
-      <footer>Conecta Egresso · Conectando formação e oportunidades.</footer>
+      <footer><strong>Nova Chance</strong><span>Cada conexão é o início de uma nova história.</span></footer>
     </>
   );
 }
 function Protegida({ empresa = false }) {
   const { usuario } = useAuth();
-  if (!usuario) return <Navigate to="/login" replace />;
+  const location = useLocation();
+  if (!usuario) return <Navigate to="/login" state={{ from: location.pathname + location.search }} replace />;
   if (empresa && usuario.tipo_usuario !== "EMPRESA")
     return <Navigate to="/vagas" replace />;
   return <Outlet />;
@@ -132,6 +140,8 @@ export default function App() {
           <Route element={<Layout />}>
             <Route index element={<Vagas />} />
             <Route path="vagas" element={<Vagas />} />
+            <Route path="empresas" element={<Empresas />} />
+            <Route path="sobre" element={<Sobre />} />
             <Route path="vagas/:id" element={<DetalheVaga />} />
             <Route path="login" element={<Login />} />
             <Route path="cadastro" element={<Cadastro />} />

@@ -13,12 +13,18 @@ export function texto(value, campo, max = 255, obrigatorio = false) {
   return result || null;
 }
 export function id(value) {
+  if ((typeof value !== "number" && typeof value !== "string") ||
+      (typeof value === "string" && !/^\d+$/.test(value)))
+    throw erro(400, "ID inválido.");
   const n = Number(value);
   if (!Number.isSafeInteger(n) || n < 1) throw erro(400, "ID inválido.");
   return n;
 }
 export function numero(value, campo, max, inteiro = false) {
   if (value == null || value === "") return null;
+  if ((typeof value !== "number" && typeof value !== "string") ||
+      (typeof value === "string" && !/^\d+(\.\d+)?$/.test(value)))
+    throw erro(400, campo + " inválido.");
   const n = Number(value);
   if (
     !Number.isFinite(n) ||

@@ -4,6 +4,7 @@ import {
   listarItens,
   criarItem,
   excluirItem,
+  atualizarItem,
 } from "../models/perfilModel.js";
 import { texto, data, id, erro } from "../utils/validacao.js";
 export async function getPerfil(req, res) {
@@ -49,28 +50,38 @@ export async function putPerfil(req, res) {
 }
 export const getItens = (tipo) => async (req, res) =>
   res.json(await listarItens(tipo, req.usuario.id));
-export const postItem = (tipo) => async (req, res) => {
+function dadosItem(tipo, body) {
   const d = {
-    descricao: texto(req.body.descricao, "Descrição", 10000),
-    data_conclusao: data(req.body.data_conclusao),
+    descricao: texto(body.descricao, "Descrição", 10000),
+    data_conclusao: data(body.data_conclusao),
   };
   if (tipo === "qualificacoes") {
-    d.instituicao = texto(req.body.instituicao, "Instituição", 150, true);
-    d.curso = texto(req.body.curso, "Curso", 150, true);
+    d.instituicao = texto(body.instituicao, "Instituição", 150, true);
+    d.curso = texto(body.curso, "Curso", 150, true);
   } else {
-    d.empresa = texto(req.body.empresa, "Empresa", 150, true);
-    d.cargo = texto(req.body.cargo, "Cargo", 100, true);
-    d.data_inicio = data(req.body.data_inicio);
+    d.empresa = texto(body.empresa, "Empresa", 150, true);
+    d.cargo = texto(body.cargo, "Cargo", 100, true);
+    d.data_inicio = data(body.data_inicio);
     if (!d.data_inicio) throw erro(400, "Informe a data de início.");
     if (d.data_conclusao && d.data_conclusao < d.data_inicio)
       throw erro(400, "A conclusão deve ser posterior ao início.");
   }
+  return d;
+}
+export const postItem = (tipo) => async (req, res) => {
+  const d = dadosItem(tipo, req.body);
   res
     .status(201)
     .json({
       id: await criarItem(tipo, req.usuario.id, d),
       message: "Registro adicionado.",
     });
+};
+export const putItem = (tipo) => async (req, res) => {
+  const dados = dadosItem(tipo, req.body);
+  if (!(await atualizarItem(tipo, req.usuario.id, id(req.params.id), dados)))
+    throw erro(404, "Registro não encontrado.");
+  res.json({ message: "Registro atualizado." });
 };
 export const deleteItem = (tipo) => async (req, res) => {
   if (!(await excluirItem(tipo, req.usuario.id, id(req.params.id))))

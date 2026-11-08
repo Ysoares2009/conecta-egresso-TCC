@@ -16,9 +16,12 @@ export async function apiFetch(endpoint, options = {}) {
       "Não foi possível conectar ao servidor. Confira se o backend está rodando.",
     );
   }
-  const data = await response
-    .json()
-    .catch(() => ({ message: "Resposta inválida do servidor." }));
+  let data;
+  try {
+    data = await response.json();
+  } catch {
+    throw new Error("O servidor retornou uma resposta inválida. Tente novamente em instantes.");
+  }
   if (!response.ok) {
     if (response.status === 401 && token) {
       sessionStorage.removeItem("token");

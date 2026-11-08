@@ -1,9 +1,11 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
+import { Geometria } from "../components/Marca";
 import { useDados, Carregamento, moeda } from "../components/UI";
 export default function Vagas() {
+  const [params] = useSearchParams();
   const estado = useDados("/vagas"),
-    [busca, setBusca] = useState(""),
+    [busca, setBusca] = useState(params.get("empresa") || ""),
     [cidade, setCidade] = useState("");
   const normal = (s) =>
     String(s || "")
@@ -22,9 +24,9 @@ export default function Vagas() {
         <div>
           <span className="eyebrow">SEU TALENTO TEM LUGAR</span>
           <h1>
-            Conecte sua formação
+            Conectamos histórias,
             <br />
-            ao próximo capítulo.
+            construímos futuros.
           </h1>
           <p>
             Encontre oportunidades, apresente sua experiência e construa novas
@@ -34,12 +36,7 @@ export default function Vagas() {
             Explorar oportunidades ↓
           </a>
         </div>
-        <div className="hero-art" aria-hidden="true">
-          <span>formação</span>
-          <b>+</b>
-          <span>oportunidade</span>
-          <div className="art-circle">↗</div>
-        </div>
+        <div className="hero-marca"><span>Uma nova chance<br />para recomeçar.</span><Geometria /></div>
       </section>
       <section id="oportunidades">
         <div className="section-head">
@@ -67,6 +64,7 @@ export default function Vagas() {
           </label>
         </div>
         <Carregamento estado={estado}>
+          {(busca || cidade) && <button className="btn ghost small" onClick={() => { setBusca(""); setCidade(""); }}>Limpar filtros</button>}
           <p className="muted" aria-live="polite">
             {vagas.length} oportunidade(s) encontrada(s)
           </p>

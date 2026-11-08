@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useId, useState } from "react";
 import { apiFetch } from "../services/api";
 export const statusNome = {
   EM_ANALISE: "Em análise",
@@ -81,22 +81,24 @@ export function Campo({
   defaultValue,
   ...props
 }) {
+  const campoId = useId();
+  const [visivel, setVisivel] = useState(false);
+  const [capsLock, setCapsLock] = useState(false);
   const comuns = {
     name: nome,
-    id: nome,
+    id: campoId,
     required,
     defaultValue: defaultValue ?? "",
     ...props,
   };
   return (
-    <label
+    <div
       className={tipo === "textarea" ? "campo wide" : "campo"}
-      htmlFor={nome}
     >
-      <span>
+      <label htmlFor={campoId}>
         {label}
         {required ? " *" : ""}
-      </span>
+      </label>
       {opcoes ? (
         <select {...comuns}>
           {opcoes.map((o) => (
@@ -107,6 +109,23 @@ export function Campo({
         </select>
       ) : tipo === "textarea" ? (
         <textarea {...comuns} maxLength={max} rows={4} />
+      ) : tipo === "password" ? (
+        <>
+          <div className="password-field">
+            <input {...comuns} type={visivel ? "text" : "password"} maxLength={max}
+              aria-describedby={capsLock ? campoId + "-caps" : undefined}
+              onKeyUp={(e) => setCapsLock(e.getModifierState("CapsLock"))}
+              onKeyDown={(e) => setCapsLock(e.getModifierState("CapsLock"))}
+              onBlur={() => setCapsLock(false)} />
+            <button type="button" className="password-toggle" disabled={props.disabled}
+              aria-label={(visivel ? "Ocultar " : "Mostrar ") + label.toLowerCase()}
+              aria-controls={campoId} aria-pressed={visivel}
+              onClick={() => setVisivel((v) => !v)}>
+              {visivel ? "Ocultar" : "Mostrar"}
+            </button>
+          </div>
+          {capsLock && <small id={campoId + "-caps"} role="status">Caps Lock está ativado.</small>}
+        </>
       ) : (
         <input
           {...comuns}
@@ -114,7 +133,7 @@ export function Campo({
           {...(tipo === "number" ? { max } : { maxLength: max })}
         />
       )}
-    </label>
+    </div>
   );
 }
 export function Formulario({
@@ -122,12 +141,14 @@ export function Formulario({
   inicial = {},
   onSave,
   label = "Salvar",
+  labelBusy = "Salvando…",
   onCancel,
 }) {
   const [erro, setErro] = useState(""),
     [busy, setBusy] = useState(false);
   async function enviar(e) {
     e.preventDefault();
+    if (busy) return;
     const dados = Object.fromEntries(new FormData(e.currentTarget));
     setErro("");
     setBusy(true);
@@ -140,16 +161,16 @@ export function Formulario({
     }
   }
   return (
-    <form onSubmit={enviar} className="form-grid">
+    <form onSubmit={enviar} className="form-grid" aria-busy={busy}>
       <p className="muted wide">Campos com * são obrigatórios.</p>
       {campos.map((c) => (
-        <Campo key={c.nome} {...c} defaultValue={inicial[c.nome]} />
+        <Campo key={c.nome} {...c} disabled={busy} defaultValue={inicial[c.nome]} />
       ))}
       <div className="wide">
         <Aviso erro={erro} />
         <div className="actions">
           <button className="btn" disabled={busy}>
-            {busy ? "Salvando…" : label}
+            {busy ? labelBusy : label}
           </button>
           {onCancel && (
             <button

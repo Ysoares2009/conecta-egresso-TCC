@@ -61,3 +61,13 @@ export async function excluirItem(tipo, usuarioId, id) {
   );
   return r.affectedRows;
 }
+export async function atualizarItem(tipo, usuarioId, id, dados) {
+  const campos = colecoes[tipo];
+  const [r] = await pool.execute(
+    `UPDATE ${tipo} i JOIN egressos e ON e.id=i.egresso_id
+     SET ${campos.map((campo) => `i.${campo}=?`).join(",")}
+     WHERE i.id=? AND e.usuario_id=?`,
+    [...campos.map((campo) => dados[campo]), id, usuarioId],
+  );
+  return r.affectedRows;
+}

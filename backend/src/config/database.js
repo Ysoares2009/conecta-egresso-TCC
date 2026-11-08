@@ -11,7 +11,7 @@ const pool = mysql.createPool({
 
   ssl: {
     ca: readFileSync(
-      new URL('../../certs/ca.pem', import.meta.url),
+      process.env.DB_SSL_CA || new URL('../../certs/ca.pem', import.meta.url),
       'utf8'
     ),
     rejectUnauthorized: true

@@ -7,7 +7,9 @@
     "start": "node src/server.js",
     "configurar": "node scripts/configurar.js",
     "migrar-senhas": "node scripts/migrar-senhas.js",
-    "test": "node --test tests/integracao.test.js"
+    "verificar-banco": "node scripts/verificar-banco.js",
+    "test": "node --test tests/validacao.test.js tests/api.test.js",
+    "test:integracao": "node --test tests/integracao.test.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

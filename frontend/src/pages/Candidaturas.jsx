@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { useAuth } from "../App";
 import { apiFetch } from "../services/api";
 import {
@@ -225,12 +225,15 @@ export default function Candidaturas() {
         </div>
         {!dados.length && (
           <div className="empty">
-            <h2>Nenhuma candidatura por aqui</h2>
+            <h2>{filtro || vaga ? "Nenhum resultado para estes filtros" : "Nenhuma candidatura por aqui"}</h2>
             <p>
               {empresa
                 ? "As candidaturas recebidas aparecerão nesta página."
                 : "Explore as vagas e envie sua primeira candidatura."}
             </p>
+            {filtro || vaga ? (
+              <button className="btn ghost" onClick={() => { setFiltro(""); setVaga(""); }}>Limpar filtros</button>
+            ) : !empresa && <Link className="btn" to="/vagas">Explorar vagas</Link>}
           </div>
         )}
       </Carregamento>
