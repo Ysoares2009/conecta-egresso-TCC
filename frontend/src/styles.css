@@ -25,6 +25,7 @@
 }
 body {
   margin: 0;
+  background: #f7faf7;
 }
 a {
   color: #146124;
@@ -77,11 +78,16 @@ a:focus-visible {
 .topbar {
   background: #fff;
   border-bottom: 1px solid #dfe8e0;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  box-shadow: 0 2px 14px rgb(18 61 24 / 6%);
 }
 .nav-wrap {
   max-width: 1240px;
   margin: auto;
-  padding: 22px 32px;
+  min-height: 82px;
+  padding: 12px 32px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -114,8 +120,8 @@ a:focus-visible {
 .topbar nav {
   display: flex;
   align-items: center;
-  gap: 23px;
-  flex-wrap: wrap;
+  gap: 20px;
+  flex-wrap: nowrap;
   font-size: 0.88rem;
 }
 .topbar nav > a:not(.btn) {
@@ -243,9 +249,9 @@ footer {
 .card {
   background: white;
   border: 1px solid #e0e5df;
-  border-radius: 16px;
+  border-radius: 14px;
   padding: 28px;
-  box-shadow: 0 4px 14px #173d2410;
+  box-shadow: 0 8px 24px rgb(18 61 24 / 7%);
 }
 .cards {
   display: grid;
@@ -559,15 +565,17 @@ textarea {
 
 /* Identidade Nova Chance: mesma estrutura de componentes e formulários. */
 .marca { display: inline-flex; flex-direction: column; align-items: center; color: #064912; line-height: 1; }
+.marca img { display: block; width: 188px; height: 62px; object-fit: contain; object-position: left center; }
 .marca-simbolo { position: relative; font-size: 43px; font-weight: 850; letter-spacing: -6px; padding-right: 6px; }
 .marca-simbolo > span { color: #7bdc3d; }
 .marca-simbolo sup { position: absolute; top: -3px; right: -7px; font-size: 23px; letter-spacing: 0; }
 .marca-nome { font-size: 8px; letter-spacing: .03em; font-weight: 800; margin-top: 3px; }
-.topbar { border-bottom: 1px solid #237632; }
-.topbar .nav-wrap { padding-block: 14px; }
-.topbar nav { justify-content: flex-end; gap: 10px; }
-.topbar nav > a:not(.btn) { color: #164b20; font-weight: 650; font-size: .8rem; }
-.topbar nav > a.active:not(.btn) { text-decoration: underline; text-underline-offset: 7px; }
+.topbar { border-bottom: 1px solid #dce8de; }
+.topbar .nav-wrap { padding-block: 10px; }
+.topbar nav { justify-content: flex-end; gap: 12px; white-space: nowrap; }
+.topbar nav > a:not(.btn) { color: #164b20; font-weight: 650; font-size: .82rem; padding: 8px 2px; }
+.topbar nav > a.active:not(.btn) { position: relative; }
+.topbar nav > a.active:not(.btn)::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 2px; background: #7bcf47; }
 footer { background: #155522; color: #fff; border: 0; display: flex; gap: 12px; align-items: center; justify-content: center; }
 footer strong { font-size: .9rem; }
 .login-layout { display: grid; grid-template-columns: .9fr 1.1fr; max-width: 1100px; min-height: 650px; margin: 0 auto; background: #237632; border: 1px solid #237632; border-radius: 24px; overflow: hidden; }
@@ -583,6 +591,9 @@ footer strong { font-size: .9rem; }
 .login-form input { border-color: #398246; border-radius: 6px; }
 .login-form select { border: 1px solid #398246; border-radius: 6px; background: white; padding: 12px 14px; color: #123d18; }
 .admin-page { max-width: 960px; }
+.admin-page > h1 { letter-spacing: -.04em; }
+.admin-page > .eyebrow { display: inline-block; margin-bottom: 12px; }
+.admin-page .cards { gap: 18px; }
 .admin-card { display: flex; flex-direction: column; align-items: flex-start; }
 .admin-card strong { font-size: 2.2rem; line-height: 1; color: #237632; }
 .admin-card span { margin-top: 12px; color: #617569; }
@@ -600,6 +611,7 @@ footer strong { font-size: .9rem; }
 .geometria i:nth-child(4) { width: 65px; height: 65px; background: #bff09b; left: 265px; top: 150px; border-color: #0a4813; }
 .geometria i:nth-child(5) { width: 42px; height: 42px; background: #bff09b; left: 90px; top: -25px; border-color: #0a4813; }
 .hero { background: #237632; border-radius: 14px; }
+.hero { background: linear-gradient(135deg, #155522 0%, #237632 70%, #2f8c43 100%); box-shadow: 0 18px 35px rgb(21 85 34 / 12%); }
 .hero-marca { position: relative; min-height: 260px; }
 .hero-marca > span { position: relative; z-index: 1; display: block; text-align: right; font-size: 1.6rem; color: #d3f5b9; }
 .hero-marca .geometria { left: 10px; bottom: -170px; }
@@ -636,6 +648,7 @@ footer strong { font-size: .9rem; }
 .sobre-pagina { display: grid; grid-template-columns: 1fr 1.15fr; gap: 55px; padding: 35px 0; }
 .sobre-identidade { position: relative; overflow: hidden; border-right: 1px solid #b6e498; padding: 0 45px 170px 12px; }
 .sobre-identidade .marca { margin: 0 0 35px 50px; }
+.sobre-identidade .marca img { width: 260px; height: 90px; }
 .sobre-identidade .marca-simbolo { font-size: 100px; letter-spacing: -14px; }
 .sobre-identidade .marca-simbolo sup { font-size: 40px; }
 .sobre-identidade .marca-nome { font-size: 17px; }
@@ -648,9 +661,74 @@ footer strong { font-size: .9rem; }
 .sobre-caminhos { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 30px; }
 .sobre-caminhos h3 { font-size: 1rem; }
 .sobre-caminhos .btn { font-size: .8rem; padding: 10px 12px; }
+.sobre-page { width: 100%; }
+.sobre-hero {
+  min-height: 480px;
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  align-items: center;
+  gap: 40px;
+  margin: 8px 0 50px;
+  padding: 58px 64px;
+  border-radius: 22px;
+  overflow: hidden;
+  color: #fff;
+  background: linear-gradient(135deg, #123f1b 0%, #1d6729 62%, #327d3f 100%);
+  box-shadow: 0 18px 38px rgb(18 61 24 / 14%);
+}
+.sobre-hero-copy { position: relative; z-index: 2; }
+.sobre-kicker { display: inline-block; margin-bottom: 18px; color: #bff09b; font-size: .76rem; font-weight: 800; letter-spacing: .15em; }
+.sobre-kicker.escuro { color: #4a7852; }
+.sobre-hero h1 { max-width: 720px; margin-bottom: 22px; font-size: clamp(2.5rem, 5vw, 4.8rem); line-height: 1.02; }
+.sobre-hero-copy > p { max-width: 620px; color: #dfefdf; font-size: 1.08rem; line-height: 1.75; }
+.sobre-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
+.sobre-btn-light { background: #d5f4b7; color: #123d18; border-color: #d5f4b7; }
+.sobre-btn-outline { background: transparent; color: #fff; border-color: rgb(255 255 255 / 55%); }
+.sobre-btn-outline:hover { background: rgb(255 255 255 / 10%); }
+.sobre-hero-visual { min-height: 360px; display: grid; place-items: center; }
+.sobre-orbita {
+  position: relative;
+  width: 330px;
+  height: 330px;
+  border: 1px solid rgb(213 244 183 / 40%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(213 244 183 / 14%) 0 32%, transparent 33%);
+}
+.sobre-orbita::before, .sobre-orbita::after {
+  content: "";
+  position: absolute;
+  inset: 52px;
+  border: 1px solid rgb(213 244 183 / 28%);
+  border-radius: 50%;
+}
+.sobre-orbita::after { inset: 105px; background: #d5f4b7; border: 0; }
+.sobre-node { position: absolute; z-index: 3; padding: 10px 14px; border: 1px solid rgb(255 255 255 / 35%); border-radius: 999px; background: rgb(255 255 255 / 12%); backdrop-filter: blur(8px); font-size: .82rem; font-weight: 700; }
+.sobre-node-egresso { left: -18px; top: 86px; }
+.sobre-node-empresa { right: -24px; bottom: 82px; }
+.sobre-node-logo { position: absolute; z-index: 4; inset: 0; display: grid; place-items: center; }
+.sobre-node-logo .marca img { width: 145px; height: 50px; filter: brightness(0) invert(1); object-position: center; }
+.sobre-missao { display: grid; grid-template-columns: .82fr 1.18fr; gap: 48px; align-items: start; padding: 28px 0 72px; }
+.sobre-missao-copy h2 { max-width: 440px; font-size: clamp(2rem, 4vw, 3.5rem); }
+.sobre-missao-copy p { max-width: 480px; color: #617369; line-height: 1.8; }
+.sobre-principios { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.sobre-principios article { min-height: 220px; padding: 24px; border: 1px solid #dfe8e0; border-radius: 14px; background: #fff; box-shadow: 0 8px 22px rgb(18 61 24 / 5%); }
+.sobre-principios strong { display: block; margin-bottom: 48px; color: #7cba54; font-size: .78rem; }
+.sobre-principios h3 { font-size: 1.15rem; }
+.sobre-principios p { margin: 0; color: #617369; line-height: 1.65; }
+.sobre-caminhos { padding: 58px 0 30px; border-top: 1px solid #dfe8e0; }
+.sobre-caminhos header { display: flex; flex-direction: column; margin-bottom: 28px; }
+.sobre-caminhos header h2 { font-size: clamp(2rem, 4vw, 3.2rem); }
+.sobre-caminhos-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.sobre-caminho-card { min-height: 280px; display: grid; grid-template-columns: 55px 1fr; align-content: space-between; gap: 18px; padding: 32px; border: 1px solid #dfe8e0; border-radius: 16px; background: #fff; }
+.sobre-caminho-card.destaque { background: #eff8e9; border-color: #cde4c2; }
+.sobre-card-numero { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #e8f3df; color: #237632; font-weight: 800; }
+.sobre-caminho-card h3 { margin-bottom: 10px; font-size: 1.35rem; }
+.sobre-caminho-card p { margin: 0; color: #617369; line-height: 1.7; }
+.sobre-caminho-card .btn { grid-column: 2; justify-self: start; }
 @media (max-width: 950px) {
-  .topbar .nav-wrap { flex-direction: row; align-items: center; }
-  .topbar nav { gap: 15px; }
+  .topbar .nav-wrap { flex-direction: row; align-items: center; min-height: 76px; }
+  .topbar nav { gap: 11px; overflow-x: auto; max-width: calc(100vw - 220px); padding: 4px 0; scrollbar-width: thin; }
+  .marca img { width: 166px; }
   .login-apresentacao { padding: 55px 30px; }
   .login-form.auth { padding: 55px 32px; }
   .hero-marca { display: none; }
@@ -659,10 +737,14 @@ footer strong { font-size: .9rem; }
   .sobre-pagina { gap: 25px; }
   .sobre-identidade { padding-right: 25px; }
   .sobre-caminhos { grid-template-columns: 1fr; }
+  .sobre-hero { grid-template-columns: 1fr; min-height: auto; padding: 48px; }
+  .sobre-hero-visual { min-height: 300px; }
+  .sobre-orbita { width: 280px; height: 280px; }
+  .sobre-missao { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {
-  .topbar .nav-wrap { align-items: flex-start; gap: 20px; }
-  .topbar nav { gap: 12px 16px; }
+  .topbar .nav-wrap { align-items: flex-start; flex-direction: column; gap: 6px; min-height: auto; }
+  .topbar nav { gap: 12px 16px; width: 100%; max-width: none; }
   .topbar nav > a:not(.btn) { font-size: .75rem; }
   .marca-simbolo { font-size: 40px; }
   .marca-nome { font-size: 7px; }
@@ -672,6 +754,10 @@ footer strong { font-size: .9rem; }
   .login-apresentacao .geometria { left: auto; right: -245px; opacity: .35; }
   .login-form.auth { border-radius: 16px 16px 0 0; padding: 35px 24px; }
   .login-form.auth h1 { font-size: 1.6rem; }
+  .sobre-identidade { border-right: 0; border-bottom: 1px solid #b6e498; padding: 0 20px 150px; }
+  .sobre-identidade .marca { margin-left: 0; }
+  .sobre-identidade .marca img { width: 220px; height: 75px; }
+  .sobre-pagina { grid-template-columns: 1fr; }
   .perfil-layout { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .perfil-menu { padding: 0; }
   .perfil-menu h1 { margin-bottom: 15px; }
@@ -681,6 +767,23 @@ footer strong { font-size: .9rem; }
   .perfil-cabecalho .btn { margin-left: 0; }
   .perfil-resumo > div { padding: 22px; }
   .sobre-pagina { grid-template-columns: minmax(0, 1fr); padding-top: 7px; }
+  .sobre-hero { margin: 0 0 35px; padding: 38px 24px; border-radius: 16px; }
+  .sobre-hero h1 { font-size: 2.25rem; }
+  .sobre-hero-copy > p { font-size: .98rem; }
+  .sobre-actions { flex-direction: column; }
+  .sobre-actions .btn { width: 100%; text-align: center; }
+  .sobre-hero-visual { min-height: 250px; }
+  .sobre-orbita { width: 230px; height: 230px; }
+  .sobre-node-egresso { left: -8px; }
+  .sobre-node-empresa { right: -8px; }
+  .sobre-node-logo .marca img { width: 118px; }
+  .sobre-missao { gap: 28px; padding-bottom: 48px; }
+  .sobre-principios { grid-template-columns: 1fr; }
+  .sobre-principios article { min-height: 160px; }
+  .sobre-principios strong { margin-bottom: 28px; }
+  .sobre-caminhos { padding-top: 42px; }
+  .sobre-caminhos-grid { grid-template-columns: 1fr; }
+  .sobre-caminho-card { grid-template-columns: 44px 1fr; padding: 24px 20px; }
   .sobre-identidade { border-right: 0; border-bottom:20px;}
   .sobre-identidade .marca { margin-left: 0; }
   footer { flex-direction: column; gap: 5px; }
