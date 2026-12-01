@@ -21,6 +21,7 @@ import Perfil from "./pages/Perfil";
 import Marca from "./components/Marca";
 import Sobre from "./pages/Sobre";
 import Empresas from "./pages/Empresas";
+import Admin from "./pages/Admin";
 const AuthContext = createContext(null);
 export const useAuth = () => useContext(AuthContext);
 function Sessao({ children }) {
@@ -88,6 +89,8 @@ function Layout() {
                 <NavLink to="/empresa/vagas">Minhas vagas</NavLink>
                 <NavLink to="/candidaturas">Candidatos</NavLink>
               </>
+            ) : usuario?.tipo_usuario === "ADM" ? (
+              <NavLink to="/admin">Painel administrativo</NavLink>
             ) : (
               usuario && (
                 <NavLink to="/candidaturas">Minhas candidaturas</NavLink>
@@ -95,7 +98,9 @@ function Layout() {
             )}
             {usuario ? (
               <>
-                <NavLink to="/perfil">Meu perfil</NavLink>
+                {usuario.tipo_usuario !== "ADM" && (
+                  <NavLink to="/perfil">Meu perfil</NavLink>
+                )}
                 <button
                   className="btn ghost small"
                   onClick={() => {
@@ -124,12 +129,16 @@ function Layout() {
     </>
   );
 }
-function Protegida({ empresa = false }) {
+function Protegida({ empresa = false, admin = false }) {
   const { usuario } = useAuth();
   const location = useLocation();
   if (!usuario) return <Navigate to="/login" state={{ from: location.pathname + location.search }} replace />;
   if (empresa && usuario.tipo_usuario !== "EMPRESA")
     return <Navigate to="/vagas" replace />;
+  if (admin && usuario.tipo_usuario !== "ADM")
+    return <Navigate to="/vagas" replace />;
+  if (!admin && usuario.tipo_usuario === "ADM")
+    return <Navigate to="/admin" replace />;
   return <Outlet />;
 }
 export default function App() {
@@ -151,6 +160,9 @@ export default function App() {
             </Route>
             <Route element={<Protegida empresa />}>
               <Route path="empresa/vagas" element={<MinhasVagas />} />
+            </Route>
+            <Route element={<Protegida admin />}>
+              <Route path="admin" element={<Admin />} />
             </Route>
             <Route
               path="home/egresso"

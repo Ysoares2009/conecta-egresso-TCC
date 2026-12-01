@@ -11,6 +11,7 @@ export default function Sobre() {
         <span className="linha-verde" />
         <p>Somos a ponte entre pessoas egressas e novas oportunidades no mercado de trabalho.</p>
         <strong>Uma nova chance para recomeçar</strong>
+        
         <Geometria />
       </div>
       <div className="sobre-conteudo">

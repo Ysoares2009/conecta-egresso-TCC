@@ -9,8 +9,13 @@ export default function Login() {
     navigate = useNavigate(),
     location = useLocation();
   const origem = location.state?.from;
-  const destino = (u) => typeof origem === "string" && origem.startsWith("/") && !origem.startsWith("//") && !["/login", "/cadastro"].includes(origem)
-    ? origem : u.tipo_usuario === "EMPRESA" ? "/empresa/vagas" : "/vagas";
+  const destino = (u) => {
+    if (u.tipo_usuario === "ADM") return "/admin";
+    if (u.tipo_usuario === "EMPRESA") return "/empresa/vagas";
+    if (typeof origem === "string" && origem.startsWith("/") && !origem.startsWith("//") && !["/login", "/cadastro"].includes(origem))
+      return origem;
+    return "/vagas";
+  };
   if (usuario)
     return (
       <Navigate
@@ -30,6 +35,16 @@ export default function Login() {
       <p>Faça login para acessar sua conta</p>
       <Formulario
         campos={[
+          {
+            nome: "tipo_usuario",
+            label: "Entrar como",
+            opcoes: [
+              { value: "EGRESSO", label: "Egresso" },
+              { value: "EMPRESA", label: "Empresa" },
+              { value: "ADM", label: "Administrador" },
+            ],
+            defaultValue: "EGRESSO",
+          },
           {
             nome: "email",
             label: "E-mail",

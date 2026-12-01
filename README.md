@@ -75,7 +75,9 @@ Caso use outra URL da API, copie frontend/.env.example para frontend/.env e ajus
 
 ## Funcionalidades entregues
 
+- Login administrativo com conta de teste criada por `npm run criar-admin-teste`.
 - Cadastro e login de egresso e empresa.
+- Login administrativo com painel protegido e resumo dos registros da plataforma.
 - Mostrar/ocultar senha, aviso de Caps Lock e retorno à página solicitada após login.
 - Mensagens de envio, limpeza de filtros e confirmação das alterações no histórico.
 - Sessão com token de 8 horas, saída e tratamento de sessão expirada.
@@ -94,8 +96,8 @@ Caso use outra URL da API, copie frontend/.env.example para frontend/.env e ajus
 Os status são EM_ANALISE, ENTREVISTA, ACEITA e RECUSADA. A empresa pode corrigir o status a qualquer momento.
 Qualificações e experiências podem ser corrigidas pelo botão “Editar registro”, preservando o registro existente.
 
-O escopo é o portal de egresso e empresa. As tabelas admins e notificacoes do banco original foram preservadas,
-mas não há painel administrativo, e-mail de recuperação de senha ou notificações automáticas nesta entrega.
+O escopo inclui o portal de egresso e empresa e o painel administrativo para consulta dos totais e gerenciamento básico de usuários.
+As tabelas admins e notificacoes do banco original foram preservadas. Não há e-mail de recuperação de senha ou notificações automáticas nesta entrega.
 O egresso acompanha atualizações na página de candidaturas.
 
 ## Organização

@@ -31,6 +31,12 @@ export async function cadastro(req, res) {
 }
 export async function login(req, res) {
   const mail = email(req.body.email);
+  const tipoSelecionado = req.body.tipo_usuario;
+  if (
+    tipoSelecionado !== undefined &&
+    !["EGRESSO", "EMPRESA", "ADM"].includes(tipoSelecionado)
+  )
+    throw erro(400, "Tipo de usuário inválido.");
   if (
     typeof req.body.senha !== "string" ||
     Buffer.byteLength(req.body.senha) > 72
@@ -45,8 +51,10 @@ export async function login(req, res) {
     : await bcrypt.compare(req.body.senha, usuario.senha));
   if (!valida)
     throw erro(401, "E-mail ou senha inválidos.");
-  if (!["EGRESSO", "EMPRESA"].includes(usuario.tipo_usuario))
-    throw erro(403, "Este portal atende egressos e empresas.");
+  if (!["EGRESSO", "EMPRESA", "ADM"].includes(usuario.tipo_usuario))
+    throw erro(403, "Tipo de conta sem acesso ao portal.");
+  if (tipoSelecionado && tipoSelecionado !== usuario.tipo_usuario)
+    throw erro(403, "Este usuário não pertence ao tipo de conta selecionado.");
   if (legada) await protegerSenha(usuario.id, await bcrypt.hash(req.body.senha, 12));
   delete usuario.senha;
   res.json({

@@ -565,7 +565,7 @@ textarea {
 .marca-nome { font-size: 8px; letter-spacing: .03em; font-weight: 800; margin-top: 3px; }
 .topbar { border-bottom: 1px solid #237632; }
 .topbar .nav-wrap { padding-block: 14px; }
-.topbar nav { justify-content: flex-end; gap: 25px; }
+.topbar nav { justify-content: flex-end; gap: 10px; }
 .topbar nav > a:not(.btn) { color: #164b20; font-weight: 650; font-size: .8rem; }
 .topbar nav > a.active:not(.btn) { text-decoration: underline; text-underline-offset: 7px; }
 footer { background: #155522; color: #fff; border: 0; display: flex; gap: 12px; align-items: center; justify-content: center; }
@@ -581,6 +581,15 @@ footer strong { font-size: .9rem; }
 .login-form .form-grid > .muted { display: none; }
 .login-form .actions .btn, .auth-criar { width: 100%; }
 .login-form input { border-color: #398246; border-radius: 6px; }
+.login-form select { border: 1px solid #398246; border-radius: 6px; background: white; padding: 12px 14px; color: #123d18; }
+.admin-page { max-width: 960px; }
+.admin-card { display: flex; flex-direction: column; align-items: flex-start; }
+.admin-card strong { font-size: 2.2rem; line-height: 1; color: #237632; }
+.admin-card span { margin-top: 12px; color: #617569; }
+.admin-users { margin-top: 32px; }
+.admin-user { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
+.admin-user h3 { margin-bottom: 4px; }
+.admin-user p { margin-bottom: 8px; }
 .auth-divisor { display: flex; align-items: center; gap: 14px; margin: 27px 20px; color: #237632; font-size: .8rem; }
 .auth-divisor::before, .auth-divisor::after { content: ""; height: 1px; background: #398246; flex: 1; }
 .geometria { position: absolute; left: -75px; bottom: -125px; width: 400px; height: 400px; pointer-events: none; }
@@ -655,7 +664,7 @@ footer strong { font-size: .9rem; }
   .topbar .nav-wrap { align-items: flex-start; gap: 20px; }
   .topbar nav { gap: 12px 16px; }
   .topbar nav > a:not(.btn) { font-size: .75rem; }
-  .marca-simbolo { font-size: 36px; }
+  .marca-simbolo { font-size: 40px; }
   .marca-nome { font-size: 7px; }
   .login-layout { grid-template-columns: 1fr; min-height: auto; border-radius: 16px; }
   .login-apresentacao { padding: 30px; min-height: 210px; }
@@ -667,12 +676,12 @@ footer strong { font-size: .9rem; }
   .perfil-menu { padding: 0; }
   .perfil-menu h1 { margin-bottom: 15px; }
   .perfil-menu nav { flex-direction: row; flex-wrap: wrap; gap: 5px; }
-  .perfil-menu button { font-size: .8rem; padding: 9px 11px; }
+  .perfil-menu button { font-size: .8rem; padding: 9px 10px; }
   .perfil-cabecalho { flex-wrap: wrap; }
   .perfil-cabecalho .btn { margin-left: 0; }
   .perfil-resumo > div { padding: 22px; }
-  .sobre-pagina { grid-template-columns: minmax(0, 1fr); padding-top: 10px; }
-  .sobre-identidade { border-right: 0; border-bottom: 1px solid #b6e498; padding: 0 0 150px; }
+  .sobre-pagina { grid-template-columns: minmax(0, 1fr); padding-top: 7px; }
+  .sobre-identidade { border-right: 0; border-bottom:20px;}
   .sobre-identidade .marca { margin-left: 0; }
   footer { flex-direction: column; gap: 5px; }
 }

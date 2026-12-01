@@ -7,6 +7,7 @@
     "start": "node src/server.js",
     "configurar": "node scripts/configurar.js",
     "migrar-senhas": "node scripts/migrar-senhas.js",
+    "criar-admin-teste": "node scripts/criar-admin-teste.js",
     "verificar-banco": "node scripts/verificar-banco.js",
     "test": "node --test tests/validacao.test.js tests/api.test.js",
     "test:integracao": "node --test tests/integracao.test.js"

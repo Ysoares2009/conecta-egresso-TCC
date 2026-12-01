@@ -14,10 +14,17 @@ test("API valida requisições e bloqueia acesso sem consultar o banco", async (
   try {
     await new Promise((resolve) => server.once("listening", resolve));
     const base = `http://127.0.0.1:${server.address().port}/api`;
-    for (const rota of ["/qualificacoes/1", "/experiencias/1"]) {
+    for (const rota of [
+      "/qualificacoes/1",
+      "/experiencias/1",
+    ]) {
       const resposta = await fetch(base + rota, {
         method: "PUT", headers: { "Content-Type": "application/json" }, body: "{}",
       });
+      assert.equal(resposta.status, 401);
+    }
+    for (const rota of ["/auth/admin/resumo", "/auth/admin/usuarios"]) {
+      const resposta = await fetch(base + rota);
       assert.equal(resposta.status, 401);
     }
     for (const body of [undefined, "[]", "null", "{"]) {
