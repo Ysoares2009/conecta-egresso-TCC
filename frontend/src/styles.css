@@ -26,7 +26,9 @@
 body {
   margin: 0;
   background: #f7faf7;
+  overflow-x: hidden;
 }
+.menu-mobile { display: none; }
 a {
   color: #146124;
   text-underline-offset: 4px;
@@ -743,9 +745,53 @@ footer strong { font-size: .9rem; }
   .sobre-missao { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {
-  .topbar .nav-wrap { align-items: flex-start; flex-direction: column; gap: 6px; min-height: auto; }
-  .topbar nav { gap: 12px 16px; width: 100%; max-width: none; }
-  .topbar nav > a:not(.btn) { font-size: .75rem; }
+  :root { border-top-width: 4px; }
+  .topbar { position: sticky; }
+  .topbar .nav-wrap { position: relative; align-items: center; flex-direction: row; gap: 12px; min-height: 72px; padding: 8px 16px; }
+  .brand { flex-shrink: 0; }
+  .marca img { width: 145px; height: 52px; }
+  .menu-mobile {
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    margin-left: auto;
+    border: 1px solid #d6e4d8;
+    border-radius: 10px;
+    background: #fff;
+  }
+  .menu-mobile span { width: 21px; height: 2px; border-radius: 2px; background: #164b20; }
+  .topbar nav {
+    position: absolute;
+    top: calc(100% - 1px);
+    left: 0;
+    right: 0;
+    display: none;
+    width: 100%;
+    max-width: none;
+    padding: 12px 16px 18px;
+    overflow: visible;
+    white-space: normal;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 3px;
+    background: #fff;
+    border-bottom: 1px solid #dce8de;
+    box-shadow: 0 16px 24px rgb(18 61 24 / 10%);
+  }
+  .topbar nav.menu-aberto { display: flex; }
+  .topbar nav > a:not(.btn),
+  .topbar nav > .btn { min-height: 44px; width: 100%; justify-content: flex-start; padding: 11px 12px; font-size: .92rem; border-radius: 8px; }
+  .topbar nav > a.active:not(.btn) { background: #edf7e8; }
+  .topbar nav > a.active:not(.btn)::after { display: none; }
+  .container { padding: 24px 16px 45px; min-height: calc(100vh - 120px); }
+  .hero { grid-template-columns: 1fr; padding: 28px 20px; }
+  .hero h1 { font-size: 2.15rem; }
+  .hero p { font-size: 1rem; }
+  .hero-marca { display: none; }
   .marca-simbolo { font-size: 40px; }
   .marca-nome { font-size: 7px; }
   .login-layout { grid-template-columns: 1fr; min-height: auto; border-radius: 16px; }
@@ -786,5 +832,28 @@ footer strong { font-size: .9rem; }
   .sobre-caminho-card { grid-template-columns: 44px 1fr; padding: 24px 20px; }
   .sobre-identidade { border-right: 0; border-bottom:20px;}
   .sobre-identidade .marca { margin-left: 0; }
+  .admin-page .cards { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .admin-card { padding: 18px; }
+  .admin-card strong { font-size: 1.65rem; }
+  .admin-card span { font-size: .82rem; }
+  .admin-user { flex-direction: column; }
+  .admin-user .text-button { min-height: 44px; }
+  .login-layout { margin: 0; border-radius: 14px; }
+  .login-form.auth { padding: 28px 20px; }
+  .login-form .form-grid { gap: 18px; }
+  .login-apresentacao { min-height: 185px; padding: 26px 20px; }
+  .login-apresentacao h2 { font-size: 1.55rem; }
+  .login-apresentacao p { font-size: .9rem; }
+  .detail-grid { gap: 16px; }
+  .vaga-cabecalho h1 { font-size: 1.35rem; }
+  .cards { grid-template-columns: 1fr; }
+  .card { border-radius: 12px; }
+  .filters { padding: 16px; }
+  .filters label { width: 100%; }
+  .section-head h2 { font-size: 1.35rem; }
+  .actions { flex-direction: column; }
+  .actions > .btn { width: 100%; }
+  .perfil-cabecalho { align-items: flex-start; }
+  .sobre-caminho-card .btn { grid-column: 1 / -1; width: 100%; }
   footer { flex-direction: column; gap: 5px; }
 }

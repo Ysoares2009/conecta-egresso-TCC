@@ -68,7 +68,9 @@ function Sessao({ children }) {
 }
 function Layout() {
   const { usuario, sair } = useAuth(),
-    navigate = useNavigate();
+    navigate = useNavigate(),
+    [menuAberto, setMenuAberto] = useState(false);
+  const fecharMenu = () => setMenuAberto(false);
   return (
     <>
       <a className="skip" href="#conteudo">
@@ -79,31 +81,46 @@ function Layout() {
           <Link className="brand" to="/">
             <Marca />
           </Link>
-          <nav aria-label="Navegação principal">
-            <NavLink to="/" end>Início</NavLink>
-            <NavLink to="/empresas">Empresas</NavLink>
-            <NavLink to="/vagas">Vagas</NavLink>
-            <NavLink to="/sobre">Sobre nós</NavLink>
+          <button
+            type="button"
+            className="menu-mobile"
+            aria-label={menuAberto ? "Fechar menu" : "Abrir menu"}
+            aria-expanded={menuAberto}
+            onClick={() => setMenuAberto((aberto) => !aberto)}
+          >
+            <span />
+            <span />
+            <span />
+          </button>
+          <nav
+            className={menuAberto ? "menu-aberto" : ""}
+            aria-label="Navegação principal"
+          >
+            <NavLink to="/" end onClick={fecharMenu}>Início</NavLink>
+            <NavLink to="/empresas" onClick={fecharMenu}>Empresas</NavLink>
+            <NavLink to="/vagas" onClick={fecharMenu}>Vagas</NavLink>
+            <NavLink to="/sobre" onClick={fecharMenu}>Sobre nós</NavLink>
             {usuario?.tipo_usuario === "EMPRESA" ? (
               <>
-                <NavLink to="/empresa/vagas">Minhas vagas</NavLink>
-                <NavLink to="/candidaturas">Candidatos</NavLink>
+                <NavLink to="/empresa/vagas" onClick={fecharMenu}>Minhas vagas</NavLink>
+                <NavLink to="/candidaturas" onClick={fecharMenu}>Candidatos</NavLink>
               </>
             ) : usuario?.tipo_usuario === "ADM" ? (
-              <NavLink to="/admin">Painel administrativo</NavLink>
+              <NavLink to="/admin" onClick={fecharMenu}>Painel administrativo</NavLink>
             ) : (
               usuario && (
-                <NavLink to="/candidaturas">Minhas candidaturas</NavLink>
+                <NavLink to="/candidaturas" onClick={fecharMenu}>Minhas candidaturas</NavLink>
               )
             )}
             {usuario ? (
               <>
                 {usuario.tipo_usuario !== "ADM" && (
-                  <NavLink to="/perfil">Meu perfil</NavLink>
+                  <NavLink to="/perfil" onClick={fecharMenu}>Meu perfil</NavLink>
                 )}
                 <button
                   className="btn ghost small"
                   onClick={() => {
+                    fecharMenu();
                     sair();
                     navigate("/login");
                   }}
@@ -113,8 +130,8 @@ function Layout() {
               </>
             ) : (
               <>
-                <NavLink to="/login">Entrar</NavLink>
-                <Link className="btn small" to="/cadastro">
+                <NavLink to="/login" onClick={fecharMenu}>Entrar</NavLink>
+                <Link className="btn small" to="/cadastro" onClick={fecharMenu}>
                   Criar conta
                 </Link>
               </>
