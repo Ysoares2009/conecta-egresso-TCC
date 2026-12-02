@@ -1,6 +1,5 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import Marca from "../components/Marca";
 
 export default function Sobre() {
   return (
@@ -23,11 +22,25 @@ export default function Sobre() {
             </Link>
           </div>
         </div>
-        <div className="sobre-hero-visual" aria-label="Conexão entre talentos e empresas">
+        <div
+          className="sobre-hero-visual"
+          role="img"
+          aria-label="Conexão entre pessoas e empresas"
+        >
           <div className="sobre-orbita">
             <span className="sobre-node sobre-node-egresso">Egressos</span>
             <span className="sobre-node sobre-node-empresa">Empresas</span>
-            <div className="sobre-node-logo"><Marca /></div>
+            <div className="sobre-node-logo" aria-hidden="true">
+              <svg viewBox="0 0 100 80" fill="none">
+                <circle className="sobre-icone-pessoa" cx="24" cy="24" r="9" />
+                <path className="sobre-icone-silhueta" d="M8 62c1-13 7-21 16-21s15 8 16 21" />
+                <path className="sobre-icone-conexao" d="M43 43h14" />
+                <circle className="sobre-icone-conector" cx="43" cy="43" r="2" />
+                <circle className="sobre-icone-conector" cx="57" cy="43" r="2" />
+                <rect className="sobre-icone-empresa" x="61" y="36" width="31" height="27" rx="4" />
+                <path className="sobre-icone-conexao" d="M70 36v-5h13v5M61 46h31M74 46v4h5v-4" />
+              </svg>
+            </div>
           </div>
         </div>
       </section>
