@@ -1,0 +1,74 @@
+.home-page > .hero {
+  margin-bottom: 30px;
+}
+
+.home-info {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 52px;
+}
+
+.home-info article {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid #e1eae2;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.home-info-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: #edf7e8;
+  color: #237632;
+  font-size: .75rem;
+  font-weight: 750;
+}
+
+.home-info h2 {
+  margin: 1px 0 5px;
+  font-size: .98rem;
+  letter-spacing: -.02em;
+}
+
+.home-info p {
+  margin: 0;
+  color: #617569;
+  font-size: .84rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 950px) {
+  .home-info {
+    gap: 10px;
+    margin-bottom: 38px;
+  }
+
+  .home-info article {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  .home-info {
+    grid-template-columns: 1fr;
+    gap: 9px;
+    margin-bottom: 34px;
+  }
+
+  .home-info article {
+    align-items: center;
+    padding: 14px 16px;
+  }
+
+  .home-info h2 {
+    font-size: .94rem;
+  }
+}

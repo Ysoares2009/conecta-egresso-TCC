@@ -8,11 +8,19 @@ import {
   Aviso,
   dia,
 } from "../components/UI";
+import { estadosBrasil } from "../data/opcoes";
 const comuns = [
   { nome: "nome", label: "Nome", required: true, max: 100 },
   { nome: "telefone", label: "Telefone", tipo: "tel", max: 20 },
   { nome: "cidade", label: "Cidade", max: 100 },
-  { nome: "estado", label: "Estado / UF", max: 50 },
+  {
+    nome: "estado",
+    label: "Estado / UF",
+    opcoes: [
+      { value: "", label: "Selecione seu estado" },
+      ...estadosBrasil,
+    ],
+  },
 ];
 function Historico({ tipo }) {
   const qualificacao = tipo === "qualificacoes",
@@ -151,7 +159,19 @@ export default function Perfil() {
       ? [
           { nome: "cpf", label: "CPF (opcional)", max: 14 },
           { nome: "data_nasc", label: "Data de nascimento", tipo: "date" },
-          { nome: "genero", label: "Gênero (opcional)", max: 50 },
+          {
+            nome: "genero",
+            label: "Gênero (opcional)",
+            max: 50,
+            opcoes: [
+              { value: "", label: "Selecione uma opção" },
+              "Mulher",
+              "Homem",
+              "Não binário",
+              "Outro",
+              "Prefiro não informar",
+            ],
+          },
           { nome: "formacao", label: "Formação principal", max: 150 },
         ]
       : [
@@ -174,7 +194,11 @@ export default function Perfil() {
   return (
     <div className="perfil-layout">
       <aside className="perfil-menu">
+        <p className="perfil-menu-eyebrow">MINHA CONTA</p>
         <h1>Meu perfil</h1>
+        <p className="perfil-menu-intro">
+          Gerencie suas informações e sua apresentação profissional.
+        </p>
         <nav aria-label="Seções do perfil">
           {[["resumo", "Resumo"], ["dados", egresso ? "Dados pessoais" : "Dados da empresa"], ...(egresso ? [["qualificacoes", "Formação"], ["experiencias", "Experiências"]] : [])].map(([id, nome]) => (
             <button key={id} className={secao === id ? "selecionado" : ""} aria-current={secao === id ? "page" : undefined} onClick={() => { setSecao(id); setMensagem(""); }}>{nome}</button>

@@ -91,6 +91,13 @@ export function Campo({
     defaultValue: defaultValue ?? "",
     ...props,
   };
+  const opcoesCampo =
+    opcoes &&
+    defaultValue != null &&
+    defaultValue !== "" &&
+    !opcoes.some((o) => String(o.value ?? o) === String(defaultValue))
+      ? [{ value: defaultValue, label: defaultValue }, ...opcoes]
+      : opcoes;
   return (
     <div
       className={tipo === "textarea" ? "campo wide" : "campo"}
@@ -99,9 +106,9 @@ export function Campo({
         {label}
         {required ? " *" : ""}
       </label>
-      {opcoes ? (
+      {opcoesCampo ? (
         <select {...comuns}>
-          {opcoes.map((o) => (
+          {opcoesCampo.map((o) => (
             <option key={o.value ?? o} value={o.value ?? o}>
               {o.label ?? o}
             </option>

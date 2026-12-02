@@ -10,10 +10,26 @@ import {
   Status,
   moeda,
 } from "../components/UI";
+import {
+  estadosBrasil,
+  escolaridades,
+  jornadas,
+  niveis,
+  tiposContrato,
+} from "../data/opcoes";
+const escolha = (opcoes, placeholder) => [
+  { value: "", label: placeholder },
+  ...opcoes,
+];
 const campos = [
   { nome: "titulo", label: "Título da vaga", required: true, max: 150 },
   { nome: "cidade", label: "Cidade", required: true, max: 100 },
-  { nome: "estado", label: "Estado / UF", required: true, max: 50 },
+  {
+    nome: "estado",
+    label: "Estado / UF",
+    required: true,
+    opcoes: escolha(estadosBrasil, "Selecione o estado"),
+  },
   {
     nome: "salario",
     label: "Salário mensal (R$)",
@@ -25,11 +41,23 @@ const campos = [
   {
     nome: "tipo_contrato",
     label: "Tipo de contrato",
-    opcoes: ["", "CLT", "PJ", "Estágio", "Temporário", "Aprendiz"],
+    opcoes: escolha(tiposContrato, "Selecione o tipo de contrato"),
   },
-  { nome: "jornada", label: "Jornada", max: 50, placeholder: "Ex.: Integral" },
-  { nome: "nivel", label: "Nível", max: 50, placeholder: "Ex.: Júnior" },
-  { nome: "escolaridade", label: "Escolaridade", max: 100 },
+  {
+    nome: "jornada",
+    label: "Jornada",
+    opcoes: escolha(jornadas, "Selecione a jornada"),
+  },
+  {
+    nome: "nivel",
+    label: "Nível",
+    opcoes: escolha(niveis, "Selecione o nível"),
+  },
+  {
+    nome: "escolaridade",
+    label: "Escolaridade",
+    opcoes: escolha(escolaridades, "Selecione a escolaridade"),
+  },
   {
     nome: "idade_minima",
     label: "Idade mínima (opcional)",
@@ -102,8 +130,15 @@ export default function MinhasVagas() {
       </div>
       <Aviso erro={erro} mensagem={mensagem} />
       {edicao ? (
-        <section className="card">
-          <h2>{edicao.id ? "Editar vaga" : "Nova oportunidade"}</h2>
+        <section className="card vaga-form-card">
+          <div className="vaga-form-heading">
+            <span className="eyebrow">DETALHES DA OPORTUNIDADE</span>
+            <h2>{edicao.id ? "Editar vaga" : "Nova oportunidade"}</h2>
+            <p>
+              Informe os dados da vaga para que os candidatos entendam a
+              oportunidade e seus requisitos.
+            </p>
+          </div>
           <Formulario
             key={edicao.id || "nova"}
             campos={campos}

@@ -1,0 +1,239 @@
+.vagas-page {
+  display: grid;
+  gap: 24px;
+}
+
+.vagas-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.vagas-heading .eyebrow {
+  margin-bottom: 8px;
+}
+
+.vagas-heading h1 {
+  margin-bottom: 8px;
+  font-size: clamp(2rem, 3.5vw, 2.8rem);
+}
+
+.vagas-heading p {
+  margin: 0;
+  color: #617569;
+}
+
+.vagas-layout {
+  display: grid;
+  grid-template-columns: minmax(245px, 290px) minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+}
+
+.vagas-filtros {
+  padding: 22px;
+  border-color: #dce8dd;
+  box-shadow: 0 8px 24px rgb(18 61 24 / 5%);
+}
+
+.vagas-filtros-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e6ece7;
+}
+
+.vagas-filtros-heading h2 {
+  margin: 0 0 5px;
+  font-size: 1.2rem;
+}
+
+.vagas-filtros-heading p {
+  margin: 0;
+  color: #617569;
+  font-size: .84rem;
+}
+
+.vagas-limpar-filtros {
+  padding: 3px 0;
+  border: 0;
+  background: transparent;
+  color: #237632;
+  font: inherit;
+  font-size: .84rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.vagas-limpar-filtros:hover {
+  text-decoration: underline;
+}
+
+.vagas-filtros-campos {
+  display: grid;
+  gap: 15px;
+}
+
+.vagas-filtro {
+  min-width: 0;
+  gap: 6px;
+  color: #365341;
+  font-size: .83rem;
+}
+
+.vagas-filtro input,
+.vagas-filtro select {
+  min-height: 44px;
+  padding: 9px 11px;
+  border-color: #d4e0d6;
+  color: #274c32;
+  font-size: .9rem;
+}
+
+.vagas-faixa-salarial > span {
+  display: block;
+  margin-bottom: 7px;
+  color: #365341;
+  font-size: .83rem;
+  font-weight: 650;
+}
+
+.vagas-faixa-salarial > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.vagas-faixa-aviso {
+  margin: 8px 0 0;
+  color: #a33b2d;
+  font-size: .78rem;
+}
+
+.vagas-resultados {
+  min-width: 0;
+}
+
+.vagas-resultados-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.vagas-resultados-heading h2 {
+  margin: 0 0 6px;
+  font-size: 1.35rem;
+}
+
+.vagas-resultados-heading p {
+  margin: 0;
+  color: #617569;
+  font-size: .88rem;
+}
+
+.vagas-ordenacao {
+  flex: 0 0 190px;
+  gap: 5px;
+  color: #617569;
+  font-size: .78rem;
+}
+
+.vagas-ordenacao select {
+  min-height: 42px;
+  padding: 8px 10px;
+  font-size: .86rem;
+}
+
+.vagas-lista {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.vagas-lista .vaga {
+  padding: 22px;
+}
+
+.vagas-lista .vaga h3 {
+  margin-bottom: 10px;
+}
+
+.vagas-lista .vaga > p {
+  margin-bottom: 12px;
+}
+
+.vagas-lista .vaga .tags {
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.vagas-lista .vaga .tags span {
+  font-size: .73rem;
+}
+
+.vagas-lista .vaga .salary {
+  margin-top: auto;
+  font-weight: 700;
+}
+
+.vagas-lista .vaga .btn {
+  margin-top: 5px;
+}
+
+.vagas-page .empty {
+  margin-top: 10px;
+}
+
+@media (max-width: 950px) {
+  .vagas-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .vagas-filtros-campos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .vagas-filtro-wide,
+  .vagas-faixa-salarial {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .vagas-page {
+    gap: 18px;
+  }
+
+  .vagas-heading h1 {
+    font-size: 1.85rem;
+  }
+
+  .vagas-filtros {
+    padding: 18px;
+  }
+
+  .vagas-filtros-campos,
+  .vagas-lista {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .vagas-filtro-wide,
+  .vagas-faixa-salarial {
+    grid-column: auto;
+  }
+
+  .vagas-resultados-heading {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .vagas-ordenacao {
+    flex: 0 1 auto;
+  }
+}

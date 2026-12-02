@@ -13,6 +13,7 @@ import {
 import { apiFetch } from "./services/api";
 import Login from "./pages/Login/Login";
 import Cadastro from "./pages/Cadastro/Cadastro";
+import Home from "./pages/Home/Home";
 import Vagas from "./pages/Vagas";
 import DetalheVaga from "./pages/DetalheVaga";
 import MinhasVagas from "./pages/MinhasVagas";
@@ -164,7 +165,7 @@ export default function App() {
       <Sessao>
         <Routes>
           <Route element={<Layout />}>
-            <Route index element={<Vagas />} />
+            <Route index element={<Home />} />
             <Route path="vagas" element={<Vagas />} />
             <Route path="empresas" element={<Empresas />} />
             <Route path="sobre" element={<Sobre />} />
