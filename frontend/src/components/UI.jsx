@@ -79,7 +79,6 @@ export function Campo({
   max = 255,
   opcoes,
   defaultValue,
-  onValueChange,
   ...props
 }) {
   const campoId = useId();
@@ -108,10 +107,7 @@ export function Campo({
         {required ? " *" : ""}
       </label>
       {opcoesCampo ? (
-        <select
-          {...comuns}
-          onChange={(event) => onValueChange?.(event.target.value)}
-        >
+        <select {...comuns}>
           {opcoesCampo.map((o) => (
             <option key={o.value ?? o} value={o.value ?? o}>
               {o.label ?? o}
@@ -174,17 +170,9 @@ export function Formulario({
   return (
     <form onSubmit={enviar} className="form-grid" aria-busy={busy}>
       <p className="muted wide">Campos com * são obrigatórios.</p>
-      {campos.map((c) => {
-        const { chave, ...campo } = c;
-        return (
-          <Campo
-            key={chave || c.nome}
-            {...campo}
-            disabled={busy || c.disabled}
-            defaultValue={c.defaultValue ?? inicial[c.nome]}
-          />
-        );
-      })}
+      {campos.map((c) => (
+        <Campo key={c.nome} {...c} disabled={busy} defaultValue={inicial[c.nome]} />
+      ))}
       <div className="wide">
         <Aviso erro={erro} />
         <div className="actions">
