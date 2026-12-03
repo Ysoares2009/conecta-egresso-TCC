@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useAuth } from "../App";
 import { apiFetch } from "../services/api";
 import {
@@ -152,9 +152,88 @@ export default function Perfil() {
     url = "/" + (egresso ? "egressos" : "empresas") + "/" + usuario.id,
     estado = useDados(url),
     [mensagem, setMensagem] = useState(""),
-    [secao, setSecao] = useState("resumo");
+    [secao, setSecao] = useState("resumo"),
+    [estadoSelecionado, setEstadoSelecionado] = useState(""),
+    [municipios, setMunicipios] = useState([]),
+    [carregandoMunicipios, setCarregandoMunicipios] = useState(false),
+    [erroMunicipios, setErroMunicipios] = useState(""),
+    requisicaoMunicipios = useRef(0);
+
+  async function carregarMunicipios(uf) {
+    const requisicao = ++requisicaoMunicipios.current;
+    setEstadoSelecionado(uf);
+    setMunicipios([]);
+    setErroMunicipios("");
+
+    if (!uf) {
+      setCarregandoMunicipios(false);
+      return;
+    }
+
+    setCarregandoMunicipios(true);
+    try {
+      const resposta = await fetch(
+        `https://servicodados.ibge.gov.br/api/v1/localidades/estados/${encodeURIComponent(uf)}/municipios?orderBy=nome`,
+      );
+      if (!resposta.ok) throw new Error("Falha ao buscar municípios.");
+
+      const dados = await resposta.json();
+      if (!Array.isArray(dados) || dados.some((municipio) => !municipio.nome))
+        throw new Error("Resposta inválida ao buscar municípios.");
+
+      if (requisicao === requisicaoMunicipios.current)
+        setMunicipios(dados.map((municipio) => municipio.nome));
+    } catch {
+      if (requisicao === requisicaoMunicipios.current)
+        setErroMunicipios(
+          "Não foi possível carregar os municípios. Verifique a conexão e tente novamente.",
+        );
+    } finally {
+      if (requisicao === requisicaoMunicipios.current)
+        setCarregandoMunicipios(false);
+    }
+  }
+
+  useEffect(() => {
+    if (egresso && estado.dados?.estado)
+      carregarMunicipios(estado.dados.estado);
+  }, [egresso, estado.dados?.estado]);
+
+  const camposComuns = comuns.map((campo) => {
+    if (!egresso) return campo;
+    if (campo.nome === "estado")
+      return { ...campo, onValueChange: carregarMunicipios };
+    if (campo.nome === "cidade")
+      return {
+        ...campo,
+        chave: "cidade-" + estadoSelecionado,
+        defaultValue:
+          estadoSelecionado === estado.dados?.estado
+            ? estado.dados?.cidade || ""
+            : "",
+        disabled: !estadoSelecionado || carregandoMunicipios,
+        opcoes: [
+          {
+            value: "",
+            label: !estadoSelecionado
+              ? "Selecione primeiro um estado"
+              : carregandoMunicipios
+                ? "Carregando municípios…"
+                : erroMunicipios
+                  ? "Municípios indisponíveis"
+                  : "Selecione um município",
+          },
+          ...municipios.map((municipio) => ({
+            value: municipio,
+            label: municipio,
+          })),
+        ],
+      };
+    return campo;
+  });
+
   const campos = [
-    ...comuns,
+    ...camposComuns,
     ...(egresso
       ? [
           { nome: "cpf", label: "CPF (opcional)", max: 14 },
@@ -222,6 +301,24 @@ export default function Perfil() {
           </section>}
           {secao === "dados" && <section className="card">
             <h2>{egresso ? "Dados pessoais" : "Dados da empresa"}</h2>
+            {egresso && (
+              <>
+                <Aviso
+                  erro={erroMunicipios}
+                  mensagem={carregandoMunicipios ? "Carregando municípios…" : ""}
+                />
+                {erroMunicipios && (
+                  <button
+                    type="button"
+                    className="btn ghost small"
+                    onClick={() => carregarMunicipios(estadoSelecionado)}
+                    disabled={carregandoMunicipios || !estadoSelecionado}
+                  >
+                    Tentar carregar municípios novamente
+                  </button>
+                )}
+              </>
+            )}
             <Formulario
               campos={campos}
               inicial={estado.dados}
